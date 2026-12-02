@@ -42,9 +42,9 @@
   --color-cream: var(--cream);
   --color-walnut: var(--walnut);
   --color-walnut-deep: var(--walnut-deep);
-  --font-display: var(--font-display);
-  --font-body: var(--font-body);
-  --font-devnag: var(--font-devnag);
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --font-body: "Outfit", "Inter", system-ui, sans-serif;
+  --font-devnag: "Amita", "Tiro Devanagari Hindi", serif;
 }
 
 :root {
@@ -83,10 +83,9 @@
   --input: oklch(0.3 0.025 55 / 0.6);
   --ring: oklch(0.8 0.075 70);
 
-  /* Max 2 web font families (Cormorant Garamond + Outfit) with system Devanagari fallback */
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-devnag: "Cormorant Garamond", "Noto Serif Devanagari", "Kohinoor Devanagari", serif;
+  --font-display: "Cormorant Garamond", "Cormorant", Georgia, serif;
+  --font-body: "Outfit", "Inter", system-ui, sans-serif;
+  --font-devnag: "Amita", "Tiro Devanagari Hindi", serif;
 
   --gradient-copper: linear-gradient(135deg, oklch(0.8 0.075 70), oklch(0.52 0.09 45));
   --gradient-hero: radial-gradient(ellipse at top, oklch(0.28 0.03 55) 0%, oklch(0.1 0.014 50) 70%);
@@ -161,8 +160,10 @@
   }
 
   .font-devnag {
-    font-family: var(--font-devnag);
+    font-family: "Amita", "Tiro Devanagari Hindi", serif;
     font-weight: 400;
+    letter-spacing: 0;
+    font-feature-settings: normal;
   }
 
   .text-balance {

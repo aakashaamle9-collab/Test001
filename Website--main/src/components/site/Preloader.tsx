@@ -200,7 +200,8 @@ export function Preloader() {
       <div className="absolute left-1/2 top-[calc(50%+150px)] sm:top-[calc(50%+190px)] -translate-x-1/2 text-center">
         <div
           ref={word}
-          className="font-devnag text-copper-light text-5xl sm:text-6xl leading-none flex overflow-hidden"
+          lang="hi"
+          className="font-devnag text-copper-light text-5xl sm:text-6xl leading-[1.35] py-2 flex overflow-hidden"
         >
           {splitGraphemes("रचनाकार").map((c, i) => (
             <span key={i} data-char className="inline-block" style={{ willChange: "transform" }}>

@@ -55,9 +55,12 @@ export function productImage(categorySlug: string, productSlug: string): Respons
   };
 }
 
-export function categoryImage(categorySlug: string): ResponsiveImage {
+export function categoryImage(categorySlug: string, requestedWidth = 800): ResponsiveImage {
   const prod = CATEGORY_COVER_PRODUCT[categorySlug] ?? "custom-design";
-  return productImage(categorySlug, prod);
+  const image = productImage(categorySlug, prod);
+  const src =
+    requestedWidth <= 400 ? image.src400 : requestedWidth <= 800 ? image.src800 : image.src1600;
+  return { ...image, src };
 }
 
 export function workImage(stem: "work-temple" | "work-door" | "work-panel" | "work-sign"): ResponsiveImage {

@@ -175,7 +175,8 @@ export default function HomePage() {
           <h1 className="font-display text-balance text-[clamp(2.75rem,8vw,7rem)] leading-[0.95] text-cream max-w-5xl">
             <span
               data-hero-devnag
-              className="font-devnag block text-copper-light text-[clamp(3rem,9vw,8rem)] leading-[1] mb-3"
+              lang="hi"
+              className="font-devnag block text-copper-light text-[clamp(3rem,9vw,8rem)] leading-[1.2] mb-3"
             >
               रचनाकार
             </span>
@@ -308,7 +309,7 @@ export default function HomePage() {
             to="/products"
             className="inline-flex items-center min-h-[44px] text-sm text-copper-light hover:text-cream tracking-wider uppercase story-link"
           >
-            View all →
+            All 15 categories →
           </Link>
         </Reveal>
         <Reveal
