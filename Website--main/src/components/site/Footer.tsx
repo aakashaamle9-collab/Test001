@@ -60,6 +60,14 @@ export function Footer() {
               { label: "Jali & Partitions", to: "/cnc-jali-partitions-pune" },
               { label: "3D Wall Panels", to: "/3d-wall-panels-pune" },
               { label: "Wardrobe Shutters", to: "/cnc-wardrobe-shutters-pune" },
+            ]}
+          />
+        </RevealItem>
+
+        <RevealItem variant="fade-up">
+          <FooterColumn
+            title="Legal"
+            links={[
               { label: "Privacy Policy", to: "/privacy" },
               { label: "Terms of Service", to: "/terms" },
             ]}
@@ -91,7 +99,9 @@ export function Footer() {
               Call: +91 92844 00646
             </a>
             <a
-              href={whatsappUrl("Hello Rachnakar Design Studio, I'd like to enquire about CNC woodwork.")}
+              href={whatsappUrl(
+                "Hello Rachnakar Design Studio, I'd like to enquire about CNC woodwork.",
+              )}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center min-h-[44px] hover:text-copper-light transition-colors"
