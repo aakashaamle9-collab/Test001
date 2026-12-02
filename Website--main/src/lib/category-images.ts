@@ -27,31 +27,41 @@ export const HERO_POSTER = {
 const CATEGORY_COVER_PRODUCT: Record<string, string> = {
   "main-single-doors": "royal-peacock-door",
   "double-main-doors": "twin-peacock-double-door",
-  "bed-headboards-legboards": "royal-crown-headboard",
+  "cnc-signage": "backlit-3d-carved-cafe-signage",
+  "cnc-name-plates": "ganesha-carved-teak-home-name-plate",
+  "cnc-wall-panels": "mountain-relief-panel",
   "temple-mandir-backdrops": "om-mandala-backdrop",
-  "mandir-arches-pillars": "carved-torana-arch",
   "sofa-couch-carvings": "maharani-sofa-back",
   "dining-tables-chairs": "mandala-centre-dining-top",
   "2d-jali-partitions": "hexagonal-jali-screen",
   "3d-wall-panels": "sand-dune-wave-panel",
-  "ceiling-roses-mandalas": "royal-mandala-ceiling-rose",
   "corner-ornaments-brackets": "floral-corner-ornament",
-  "running-borders-moldings": "floral-vine-border",
+  "running-borders-moldings": "royal-paisley-carved-teak-border",
   "mirror-photo-frames": "baroque-mirror-frame",
-  "wardrobe-cabinet-shutters": "mughal-lattice-shutter",
+  "bed-headboards-legboards": "royal-maharaja-carved-teak-king-bed",
   "3d-god-statues": "ganesha-3d-relief",
+};
+
+const LANDSCAPE_CATEGORY_DIMENSIONS: Record<string, { width: number; height: number }> = {
+  "bed-headboards-legboards": { width: 800, height: 597 },
+  "running-borders-moldings": { width: 800, height: 447 },
+  "cnc-signage": { width: 800, height: 447 },
+  "cnc-name-plates": { width: 800, height: 447 },
 };
 
 export function productImage(categorySlug: string, productSlug: string): ResponsiveImage {
   const base = `/images/${categorySlug}/${productSlug}`;
+  const dimensions = LANDSCAPE_CATEGORY_DIMENSIONS[categorySlug] ?? {
+    width: 800,
+    height: 1071,
+  };
   return {
     src: `${base}-800.webp`,
     src400: `${base}-400.webp`,
     src800: `${base}-800.webp`,
     src1600: `${base}-1600.webp`,
     srcSet: `${base}-400.webp 400w, ${base}-800.webp 800w, ${base}-1600.webp 1600w`,
-    width: 800,
-    height: 1071,
+    ...dimensions,
   };
 }
 

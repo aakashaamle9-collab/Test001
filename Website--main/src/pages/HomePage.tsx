@@ -323,7 +323,7 @@ export default function HomePage() {
           variant="fade-up"
           className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6"
         >
-          <SectionLead eyebrow="Catalogue" title="15 categories. 225 CNC-ready designs." />
+          <SectionLead eyebrow="Catalogue" title="15 categories. 75 CNC-ready designs." />
           <Link
             to="/products"
             className="inline-flex items-center min-h-[44px] text-sm text-copper-light hover:text-cream tracking-wider uppercase story-link"
@@ -393,7 +393,7 @@ export default function HomePage() {
             <Stat n="15" label="Catalogue categories" />
           </RevealItem>
           <RevealItem variant="scale">
-            <Stat n="225" label="CNC-ready designs" />
+            <Stat n="75" label="CNC-ready designs" />
           </RevealItem>
           <RevealItem variant="scale">
             <Stat n="2000+" label="Projects delivered" />

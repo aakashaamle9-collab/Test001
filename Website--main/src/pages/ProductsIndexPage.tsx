@@ -29,8 +29,8 @@ export default function ProductsIndexPage() {
   return (
     <>
       <SeoHead
-        title="CNC Woodwork Catalogue (225 Designs) | Rachnakar Pune"
-        description="Browse 225 CNC woodwork & HDHMR designs across 15 categories in Baner, Pune — doors, mandirs, jali screens, 3D wall panels & furniture."
+        title="CNC Woodwork Catalogue (75 Designs) | Rachnakar Pune"
+        description="Browse 75 CNC woodwork & HDHMR designs across 15 categories in Baner, Pune — doors, mandirs, jali screens, 3D wall panels & furniture."
         path="/products"
         jsonLd={buildBreadcrumbSchema([
           { name: "Home", path: "/" },
@@ -56,7 +56,7 @@ export default function ProductsIndexPage() {
           Catalogue
         </span>
         <h1 className="mt-4 font-display text-balance text-[clamp(2.5rem,6vw,5rem)] leading-[1.02] text-cream max-w-4xl">
-          225 CNC-ready designs across 15 categories.
+          75 CNC-ready designs across 15 categories.
         </h1>
         <p className="mt-6 max-w-2xl text-cream/80 text-lg leading-relaxed">
           Every design is crafted for solid wood, HDHMR, MDF &amp; plywood — available as finished

@@ -1,7 +1,7 @@
 # Decap CMS config for Rachnakar Design Studio
 backend:
   name: github
-  repo: alexmkr-79/rds-dep
+  repo: rachnakardesignstudio1020-debug/Website-
   branch: main
   base_url: https://rachnakardesignstudio.com
   auth_endpoint: /api/auth
@@ -11,7 +11,7 @@ backend:
 
 site_url: https://rachnakardesignstudio.com
 display_url: https://rachnakardesignstudio.com
-logo_url: /logo.png
+logo_url: /images/logo-256.webp
 
 media_folder: "public/uploads"
 public_folder: "/uploads"
