@@ -1,5 +1,4 @@
-export async function onRequest(context) {
-  const { request, env } = context;
+export default async (request) => {
   const url = new URL(request.url);
 
   if (request.method === "OPTIONS") {
@@ -15,8 +14,8 @@ export async function onRequest(context) {
 
   const target = new URL("https://github.com/login/oauth/access_token");
   const params = new URLSearchParams();
-  params.set("client_id", env.GITHUB_CLIENT_ID || "");
-  params.set("client_secret", env.GITHUB_CLIENT_SECRET || "");
+  params.set("client_id", process.env.GITHUB_CLIENT_ID || "");
+  params.set("client_secret", process.env.GITHUB_CLIENT_SECRET || "");
   params.set("code", url.searchParams.get("code") || "");
   params.set("redirect_uri", `${url.origin}/admin/`);
 
@@ -37,4 +36,4 @@ export async function onRequest(context) {
       "Access-Control-Allow-Origin": "*",
     },
   });
-}
+};
