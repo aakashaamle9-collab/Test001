@@ -83,7 +83,6 @@ export default function HomePage() {
   const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
     const root = heroRef.current;
@@ -509,7 +508,7 @@ function WorkGrid() {
     const root = ref.current;
     if (!root) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !window.matchMedia("(pointer: fine)").matches) return;
+    if (reduce) return;
 
     let cancelled = false;
     let ctx: { revert: () => void } | undefined;

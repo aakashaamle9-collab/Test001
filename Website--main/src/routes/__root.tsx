@@ -103,6 +103,12 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const [menuOpen, setMenuOpen] = useState(false);
   const [desktopMotionReady, setDesktopMotionReady] = useState(false);
+  const [particleTrailReady, setParticleTrailReady] = useState(false);
+
+  useEffect(() => {
+    const frame = window.requestAnimationFrame(() => setParticleTrailReady(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
 
   useEffect(() => {
     if (!window.matchMedia("(pointer: fine)").matches) return;
@@ -131,10 +137,14 @@ function RootComponent() {
           Skip to main content
         </a>
         <Preloader />
+        {particleTrailReady && (
+          <Suspense fallback={null}>
+            <ParticleTrail />
+          </Suspense>
+        )}
         {desktopMotionReady && (
           <Suspense fallback={null}>
             <SmoothScroll />
-            <ParticleTrail />
             <Cursor />
           </Suspense>
         )}

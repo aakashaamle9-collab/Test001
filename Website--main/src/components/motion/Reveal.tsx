@@ -53,7 +53,7 @@ export function Reveal({
     const el = ref.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !window.matchMedia("(pointer: fine)").matches) return;
+    if (reduce) return;
 
     const targets: Element[] =
       typeof stagger === "number"

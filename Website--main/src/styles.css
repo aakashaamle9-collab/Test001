@@ -292,18 +292,6 @@
   transform-origin: top;
 }
 
-@media (pointer: coarse), (max-width: 767px) {
-  [data-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-    clip-path: none !important;
-  }
-  [data-work-cover] {
-    display: none;
-  }
-}
-
 /* Split text — chars start lifted */
 .rk-split .rk-word {
   display: inline-block;

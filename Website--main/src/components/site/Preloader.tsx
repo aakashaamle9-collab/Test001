@@ -12,11 +12,11 @@ function splitGraphemes(s: string): string[] {
 
 const useIso = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
-function isMobileViewport() {
+function shouldSkipIntro() {
   return (
     typeof window === "undefined" ||
-    window.matchMedia("(pointer: coarse)").matches ||
-    window.innerWidth < 768
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    window.sessionStorage.getItem("rk_intro_seen") === "1"
   );
 }
 
@@ -27,7 +27,7 @@ export function Preloader() {
   const ring = useRef<HTMLDivElement>(null);
   const word = useRef<HTMLDivElement>(null);
   const tagline = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(() => !isMobileViewport());
+  const [active, setActive] = useState(() => !shouldSkipIntro());
 
   useIso(() => {
     if (!active) return;
@@ -52,6 +52,7 @@ export function Preloader() {
     const finish = () => {
       document.body.classList.remove("rk-logo-cloak");
       document.body.style.overflow = "";
+      window.sessionStorage.setItem("rk_intro_seen", "1");
       markIntroDone();
       setActive(false);
     };
@@ -68,9 +69,16 @@ export function Preloader() {
       if (cancelled) return;
       ctx = gsap.context(() => {
         const chars = word.current?.querySelectorAll<HTMLElement>("[data-char]") ?? [];
+        const target = document.querySelector<HTMLElement>("[data-header-logo]");
+        const src = logo.current;
+        const from = src?.getBoundingClientRect();
+        const to = target?.getBoundingClientRect();
+        const sx = from && to ? to.width / from.width : 1;
+        const sy = from && to ? to.height / from.height : 1;
+        const dx = from && to ? to.left + to.width / 2 - (from.left + from.width / 2) : 0;
+        const dy = from && to ? to.top + to.height / 2 - (from.top + from.height / 2) : 0;
         const tl = gsap.timeline({
           defaults: { ease: "power3.out" },
-          delay: 0.2,
           onComplete: finish,
         });
 
@@ -82,7 +90,7 @@ export function Preloader() {
             opacity: 1,
             scale: 1,
             rotate: 0,
-            duration: 1.0,
+            duration: 0.55,
             ease: "expo.out",
           })
           .to(
@@ -92,29 +100,21 @@ export function Preloader() {
               scale: 1,
               rotate: 0,
               filter: "blur(0px)",
-              duration: 1.0,
+              duration: 0.6,
               ease: "expo.out",
             },
-            "-=0.7",
-          )
-          .to(
-            logo.current,
-            {
-              boxShadow: "0 0 90px oklch(0.80 0.075 70 / 0.55)",
-              duration: 0.45,
-            },
-            "<+0.2",
+            "<",
           )
           .to(
             chars,
             {
               yPercent: 0,
               opacity: 1,
-              duration: 0.85,
+              duration: 0.4,
               ease: "expo.out",
-              stagger: 0.06,
+              stagger: 0.035,
             },
-            "-=0.55",
+            "<+0.1",
           )
           .to(
             tagline.current,
@@ -122,56 +122,58 @@ export function Preloader() {
               opacity: 1,
               y: 0,
               letterSpacing: "0.42em",
-              duration: 0.9,
-              ease: "expo.out",
+              duration: 0.35,
             },
-            "-=0.5",
+            "<",
           )
-          .to({}, { duration: 0.5 })
-          .add(() => {
-            const target = document.querySelector<HTMLElement>("[data-header-logo]");
-            const src = logo.current;
-            if (!target || !src) return;
-
-            const from = src.getBoundingClientRect();
-            const to = target.getBoundingClientRect();
-            const sx = to.width / from.width;
-            const sy = to.height / from.height;
-            const dx = to.left + to.width / 2 - (from.left + from.width / 2);
-            const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-
-            gsap.to(src, {
+          .to(
+            logo.current,
+            {
               x: dx,
               y: dy,
               scaleX: sx,
               scaleY: sy,
+              rotate: 0,
+              filter: "blur(0px)",
               boxShadow: "0 0 0 oklch(0.80 0.075 70 / 0)",
-              duration: 1.0,
+              duration: 0.45,
               ease: "expo.inOut",
-            });
-            gsap.to([word.current, ring.current, tagline.current], {
+            },
+            ">",
+          )
+          .to(
+            [word.current, ring.current, tagline.current],
+            {
               opacity: 0,
               y: -14,
               filter: "blur(8px)",
-              duration: 0.55,
+              duration: 0.35,
               ease: "power2.in",
-            });
-            gsap.to(veil.current, {
+            },
+            "<",
+          )
+          .to(
+            veil.current,
+            {
               autoAlpha: 0,
-              duration: 0.7,
+              duration: 0.4,
               ease: "power2.out",
-              delay: 0.45,
-            });
-            gsap.to(target, {
+            },
+            "<",
+          );
+        if (target) {
+          tl.to(
+            target,
+            {
               opacity: 1,
               y: 0,
-              duration: 0.5,
+              duration: 0.35,
               ease: "power2.out",
-              delay: 0.85,
               onStart: () => document.body.classList.remove("rk-logo-cloak"),
-            });
-          })
-          .to({}, { duration: 1.2 });
+            },
+            "<",
+          );
+        }
       }, root);
     });
 
