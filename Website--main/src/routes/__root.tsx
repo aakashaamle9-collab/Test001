@@ -1,5 +1,4 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Outlet, Link, createRootRouteWithContext, useRouter } from "@tanstack/react-router";
+import { Outlet, Link, createRootRoute, useRouter } from "@tanstack/react-router";
 import { Suspense, lazy, useEffect, useState } from "react";
 
 import { reportClientError } from "../lib/error-reporting";
@@ -93,14 +92,13 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+export const Route = createRootRoute({
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,
 });
 
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
   const [menuOpen, setMenuOpen] = useState(false);
   const [desktopMotionReady, setDesktopMotionReady] = useState(false);
   const [particleTrailReady, setParticleTrailReady] = useState(false);
@@ -131,38 +129,36 @@ function RootComponent() {
   }, []);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <div className="min-h-screen bg-background text-foreground">
-        <a href="#main-content" className="skip-link">
-          Skip to main content
-        </a>
-        <Preloader />
-        {particleTrailReady && (
-          <Suspense fallback={null}>
-            <ParticleTrail />
-          </Suspense>
-        )}
-        {desktopMotionReady && (
-          <Suspense fallback={null}>
-            <SmoothScroll />
-            <Cursor />
-          </Suspense>
-        )}
-        <ScrollProgress />
-        <Header onOpenMenu={() => setMenuOpen(true)} />
-        {menuOpen && (
-          <Suspense fallback={null}>
-            <FullscreenMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
-          </Suspense>
-        )}
-        <main id="main-content" className="relative">
-          <Suspense fallback={<RouteFallback />}>
-            <Outlet />
-          </Suspense>
-        </main>
-        <Footer />
-        <FloatingActions />
-      </div>
-    </QueryClientProvider>
+    <div className="min-h-screen bg-background text-foreground">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <Preloader />
+      {particleTrailReady && (
+        <Suspense fallback={null}>
+          <ParticleTrail />
+        </Suspense>
+      )}
+      {desktopMotionReady && (
+        <Suspense fallback={null}>
+          <SmoothScroll />
+          <Cursor />
+        </Suspense>
+      )}
+      <ScrollProgress />
+      <Header onOpenMenu={() => setMenuOpen(true)} />
+      {menuOpen && (
+        <Suspense fallback={null}>
+          <FullscreenMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+        </Suspense>
+      )}
+      <main id="main-content" className="relative">
+        <Suspense fallback={<RouteFallback />}>
+          <Outlet />
+        </Suspense>
+      </main>
+      <Footer />
+      <FloatingActions />
+    </div>
   );
 }

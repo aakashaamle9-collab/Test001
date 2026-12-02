@@ -30,6 +30,8 @@ export function ProductCard({
   const qyRef = useRef<((v: number) => void) | null>(null);
   const qzRef = useRef<((v: number) => void) | null>(null);
   const imgWrapRef = useRef<HTMLDivElement>(null);
+  const pointerFrameRef = useRef(0);
+  const pointerPositionRef = useRef({ x: 0, y: 0 });
   const img = productImage(category.slug, product.slug);
 
   useEffect(() => {
@@ -38,6 +40,9 @@ export function ProductCard({
     qxRef.current = gsap.quickTo(el, "rotationY", { duration: 0.6, ease: "expo.out" });
     qyRef.current = gsap.quickTo(el, "rotationX", { duration: 0.6, ease: "expo.out" });
     qzRef.current = gsap.quickTo(el, "y", { duration: 0.6, ease: "expo.out" });
+    return () => {
+      if (pointerFrameRef.current) window.cancelAnimationFrame(pointerFrameRef.current);
+    };
   }, []);
 
   useEffect(() => {
@@ -67,16 +72,24 @@ export function ProductCard({
     const el = ref.current;
     if (!el) return;
     if (!window.matchMedia("(pointer: fine)").matches) return;
-    const r = el.getBoundingClientRect();
-    const px = (e.clientX - r.left) / r.width;
-    const py = (e.clientY - r.top) / r.height;
-    qyRef.current?.((0.5 - py) * 10);
-    qxRef.current?.((px - 0.5) * 12);
-    qzRef.current?.(-6);
-    el.style.setProperty("--mx", `${px * 100}%`);
-    el.style.setProperty("--my", `${py * 100}%`);
+    pointerPositionRef.current = { x: e.clientX, y: e.clientY };
+    if (pointerFrameRef.current) return;
+    pointerFrameRef.current = window.requestAnimationFrame(() => {
+      pointerFrameRef.current = 0;
+      const { x, y } = pointerPositionRef.current;
+      const r = el.getBoundingClientRect();
+      const px = (x - r.left) / r.width;
+      const py = (y - r.top) / r.height;
+      qyRef.current?.((0.5 - py) * 10);
+      qxRef.current?.((px - 0.5) * 12);
+      qzRef.current?.(-6);
+      el.style.setProperty("--mx", `${px * 100}%`);
+      el.style.setProperty("--my", `${py * 100}%`);
+    });
   };
   const onLeave = () => {
+    if (pointerFrameRef.current) window.cancelAnimationFrame(pointerFrameRef.current);
+    pointerFrameRef.current = 0;
     qxRef.current?.(0);
     qyRef.current?.(0);
     qzRef.current?.(0);

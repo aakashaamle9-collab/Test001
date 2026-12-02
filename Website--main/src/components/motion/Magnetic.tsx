@@ -26,14 +26,25 @@ export function Magnetic({
 
         const xTo = gsap.quickTo(target, "x", { duration: 0.5, ease: "expo.out" });
         const yTo = gsap.quickTo(target, "y", { duration: 0.5, ease: "expo.out" });
+        let frameId = 0;
+        let pointerX = 0;
+        let pointerY = 0;
         const onMove = (e: PointerEvent) => {
-          const r = el.getBoundingClientRect();
-          const x = e.clientX - (r.left + r.width / 2);
-          const y = e.clientY - (r.top + r.height / 2);
-          xTo(x * strength);
-          yTo(y * strength);
+          pointerX = e.clientX;
+          pointerY = e.clientY;
+          if (frameId) return;
+          frameId = window.requestAnimationFrame(() => {
+            frameId = 0;
+            const r = el.getBoundingClientRect();
+            const x = pointerX - (r.left + r.width / 2);
+            const y = pointerY - (r.top + r.height / 2);
+            xTo(x * strength);
+            yTo(y * strength);
+          });
         };
         const onLeave = () => {
+          if (frameId) window.cancelAnimationFrame(frameId);
+          frameId = 0;
           xTo(0);
           yTo(0);
         };
@@ -41,6 +52,7 @@ export function Magnetic({
         el.addEventListener("pointermove", onMove);
         el.addEventListener("pointerleave", onLeave);
         cleanup = () => {
+          if (frameId) window.cancelAnimationFrame(frameId);
           el.removeEventListener("pointermove", onMove);
           el.removeEventListener("pointerleave", onLeave);
         };

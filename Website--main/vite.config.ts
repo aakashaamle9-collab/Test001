@@ -42,18 +42,23 @@ export default defineConfig({
     outDir: "dist",
     sourcemap: false,
     cssCodeSplit: true,
-    target: "es2020",
+    target: "baseline-widely-available",
+    minify: true,
+    cssMinify: true,
     rollupOptions: {
       output: {
         manualChunks(id) {
           if (/\/node_modules\/(?:react|react-dom|react-helmet-async)\//.test(id)) {
             return "vendor-react";
           }
-          if (/\/node_modules\/@tanstack\/(react-router|react-query)\//.test(id)) {
+          if (/\/node_modules\/@tanstack\/react-router\//.test(id)) {
             return "vendor-router";
           }
-          if (/\/node_modules\/(?:gsap|lenis)\//.test(id)) {
-            return "vendor-motion";
+          if (/\/node_modules\/gsap\//.test(id)) {
+            return "vendor-gsap";
+          }
+          if (/\/node_modules\/lenis\//.test(id)) {
+            return "vendor-lenis";
           }
         },
       },
