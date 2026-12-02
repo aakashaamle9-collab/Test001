@@ -109,10 +109,10 @@ export function Footer() {
               WhatsApp: +91 92844 00646
             </a>
             <a
-              href="mailto:hello@rachnakardesignstudio.com"
+              href="mailto:rachnakardesignstudio1020@gmail.com"
               className="inline-flex items-center min-h-[44px] hover:text-copper-light transition-colors"
             >
-              hello@rachnakardesignstudio.com
+              rachnakardesignstudio1020@gmail.com
             </a>
           </div>
         </RevealItem>

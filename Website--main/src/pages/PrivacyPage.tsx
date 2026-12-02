@@ -7,7 +7,7 @@ export default function PrivacyPage() {
     <>
       <SeoHead
         title="Privacy Policy | Rachnakar Design Studio Pune"
-        description="Privacy policy for Rachnakar Design Studio in Baner, Pune covering data collection, WhatsApp enquiries, cookies, and user rights."
+        description="Privacy policy for Rachnakar Design Studio in Baner, Pune covering data collection, WhatsApp enquiries, cookies, and user rights. Data Protection Officer / Grievance Officer: Aakash Aamle."
         path="/privacy"
         jsonLd={[
           buildBreadcrumbSchema([
@@ -16,14 +16,29 @@ export default function PrivacyPage() {
           ]),
           {
             "@context": "https://schema.org",
-            "@type": "WebPage",
-            name: "Privacy Policy",
-            url: "https://rachnakardesignstudio.com/privacy",
-            publisher: {
-              "@type": "Organization",
-              name: "Rachnakar Design Studio",
-              url: "https://rachnakardesignstudio.com",
-            },
+            "@graph": [
+              {
+                "@type": "WebPage",
+                "@id": "https://rachnakardesignstudio.com/privacy",
+                name: "Privacy Policy",
+                url: "https://rachnakardesignstudio.com/privacy",
+              },
+              {
+                "@type": "Person",
+                "@id": "https://rachnakardesignstudio.com/privacy#aakash-aamle",
+                name: "Aakash Aamle",
+                alternateName: "Aakash Ashok Aamle",
+                jobTitle: "Data Protection Officer & Grievance Officer",
+                telephone: "+91-77189-95120",
+                email: "rachnakardesignstudio1020@gmail.com",
+                worksFor: {
+                  "@type": "Organization",
+                  name: "Rachnakar Design Studio",
+                  url: "https://rachnakardesignstudio.com/",
+                },
+                url: "https://rachnakardesignstudio.com/privacy",
+              },
+            ],
           },
         ]}
       />
@@ -51,8 +66,18 @@ export default function PrivacyPage() {
               our website.
             </p>
             <div className="mt-8 rounded-2xl border border-border/50 bg-background/70 p-5 text-sm text-cream/85">
-              <p className="font-medium text-cream">Effective date: 2 July 2026</p>
-              <p className="mt-2">Contact: hello@rachnakardesignstudio.com · +91 92844 00646</p>
+              <p className="font-medium text-cream">Effective date: 1 December 2026</p>
+              <p className="mt-2">
+                Contact:{" "}
+                <a href="mailto:rachnakardesignstudio1020@gmail.com" className="text-copper-light underline underline-offset-4">
+                  rachnakardesignstudio1020@gmail.com
+                </a>{" "}
+                · <a href="https://wa.me/919284400646" target="_blank" rel="noopener noreferrer" className="text-copper-light underline underline-offset-4">+91 92844 00646</a>
+              </p>
+              <p className="mt-2">
+                Data Protection Officer / Grievance Officer: Aakash Aamle ·{" "}
+                <a href="tel:+917718995120" className="text-copper-light underline underline-offset-4">+91 77189 95120</a>
+              </p>
             </div>
           </div>
 
@@ -85,18 +110,73 @@ export default function PrivacyPage() {
             </section>
 
             <section className="mt-8 space-y-4">
+              <h2 className="font-display text-2xl text-cream">Contact forms</h2>
+              <p>
+                If you submit a request through our website or email, we use the information you
+                provide to answer your question, send a quote, or discuss your project requirements.
+              </p>
+            </section>
+
+            <section className="mt-8 space-y-4">
+              <h2 className="font-display text-2xl text-cream">Analytics</h2>
+              <p>
+                We may use privacy-conscious analytics tools to understand basic website usage and
+                improve the browsing experience. These tools collect aggregated information and do
+                not identify you personally unless you choose to share your information with us directly.
+              </p>
+            </section>
+
+            <section className="mt-8 space-y-4">
+              <h2 className="font-display text-2xl text-cream">Third-party services</h2>
+              <p>
+                Our website may use third-party services such as hosting, analytics, and embedded
+                content providers. These services operate under their own privacy practices, and we
+                encourage you to review their policies where relevant.
+              </p>
+            </section>
+
+            <section className="mt-8 space-y-4">
               <h2 className="font-display text-2xl text-cream">Your rights</h2>
               <p>
                 You may request access to, correction of, or deletion of your personal information, or
-                withdraw consent for certain processing activities where applicable. To do so, contact
-                us at{" "}
+                withdraw consent for certain processing activities where applicable. Contact our Data
+                Protection Officer / Grievance Officer, Aakash Aamle (Aakash Ashok Aamle), at{" "}
                 <a
-                  href="mailto:hello@rachnakardesignstudio.com"
+                  href="tel:+917718995120"
                   className="text-copper-light hover:text-cream underline underline-offset-4"
                 >
-                  hello@rachnakardesignstudio.com
+                  +91 77189 95120
+                </a>{" "}
+                or email{" "}
+                <a
+                  href="mailto:rachnakardesignstudio1020@gmail.com"
+                  className="text-copper-light hover:text-cream underline underline-offset-4"
+                >
+                  rachnakardesignstudio1020@gmail.com
                 </a>
                 .
+              </p>
+            </section>
+
+            <section className="mt-8 space-y-4">
+              <h2 className="font-display text-2xl text-cream">Data Protection Officer / Grievance Officer</h2>
+              <p>
+                Name: Aakash Aamle (Aakash Ashok Aamle) · Role: Data Protection Officer / Grievance
+                Officer · Phone:{" "}
+                <a
+                  href="tel:+917718995120"
+                  className="text-copper-light hover:text-cream underline underline-offset-4"
+                >
+                  +91 77189 95120
+                </a>{" "}
+                · Email:{" "}
+                <a
+                  href="mailto:rachnakardesignstudio1020@gmail.com"
+                  className="text-copper-light hover:text-cream underline underline-offset-4"
+                >
+                  rachnakardesignstudio1020@gmail.com
+                </a>{" "}
+                · We respond to privacy and data grievance requests within 30 days.
               </p>
             </section>
 
@@ -114,10 +194,10 @@ export default function PrivacyPage() {
                 </a>{" "}
                 or email us at{" "}
                 <a
-                  href="mailto:hello@rachnakardesignstudio.com"
+                  href="mailto:rachnakardesignstudio1020@gmail.com"
                   className="text-copper-light hover:text-cream underline underline-offset-4"
                 >
-                  hello@rachnakardesignstudio.com
+                  rachnakardesignstudio1020@gmail.com
                 </a>
                 .
               </p>

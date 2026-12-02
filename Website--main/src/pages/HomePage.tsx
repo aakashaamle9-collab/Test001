@@ -412,8 +412,8 @@ export default function HomePage() {
           <RevealItem variant="fade-up">
             <InfoCard
               label="Email"
-              value="hello@rachnakardesignstudio.com"
-              href="mailto:hello@rachnakardesignstudio.com"
+              value="rachnakardesignstudio1020@gmail.com"
+              href="mailto:rachnakardesignstudio1020@gmail.com"
               external={false}
             />
           </RevealItem>

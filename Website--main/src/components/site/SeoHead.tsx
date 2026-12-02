@@ -17,7 +17,7 @@ export const BUSINESS_INFO = {
   name: "Rachnakar Design Studio",
   url: SITE_DOMAIN,
   telephone: "+91 9284400646",
-  email: "hello@rachnakardesignstudio.com",
+  email: "rachnakardesignstudio1020@gmail.com",
   logo: `${SITE_DOMAIN}/images/logo.webp`,
   ogImage: `${SITE_DOMAIN}/og-image.webp`,
   address: {
@@ -34,38 +34,69 @@ export const BUSINESS_INFO = {
 export function buildLocalBusinessSchema(): JsonLdObject {
   return {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "@id": `${SITE_DOMAIN}/#localbusiness`,
-    name: BUSINESS_INFO.name,
-    description:
-      "CNC woodwork, 3D wood carving, HDHMR jali screens, carved doors, mandir backdrops, and custom home interiors in Baner, Pune.",
-    url: BUSINESS_INFO.url,
-    telephone: BUSINESS_INFO.telephone,
-    email: BUSINESS_INFO.email,
-    logo: BUSINESS_INFO.logo,
-    image: BUSINESS_INFO.ogImage,
-    priceRange: "₹₹",
-    address: BUSINESS_INFO.address,
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 18.559,
-      longitude: 73.7868,
-    },
-    openingHoursSpecification: [
+    "@graph": [
       {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "09:30",
-        closes: "19:30",
+        "@type": "HomeAndConstructionBusiness",
+        "@id": `${SITE_DOMAIN}/#localbusiness`,
+        name: BUSINESS_INFO.name,
+        description:
+          "CNC woodwork, 3D wood carving, HDHMR jali screens, carved doors, mandir backdrops, and custom home interiors in Baner, Pune.",
+        url: BUSINESS_INFO.url,
+        telephone: BUSINESS_INFO.telephone,
+        email: BUSINESS_INFO.email,
+        logo: BUSINESS_INFO.logo,
+        image: BUSINESS_INFO.ogImage,
+        priceRange: "₹₹",
+        address: BUSINESS_INFO.address,
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 18.559,
+          longitude: 73.7868,
+        },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            opens: "09:30",
+            closes: "19:30",
+          },
+        ],
+        areaServed: [
+          ...BUSINESS_INFO.serviceAreas.map((area) => ({
+            "@type": "City",
+            name: area === "Pune" ? "Pune, Maharashtra" : `${area}, Pune`,
+          })),
+          {
+            "@type": "Country",
+            name: "India",
+          },
+        ],
+        contactPoint: {
+          "@type": "ContactPoint",
+          contactType: "Data Protection Officer / Grievance Officer",
+          name: "Aakash Aamle",
+          telephone: "+91-77189-95120",
+          email: "rachnakardesignstudio1020@gmail.com",
+          areaServed: "IN",
+        },
+        sameAs: [
+          "https://maps.google.com/?q=Rachnakar+Design+Studio+Baner+Pune",
+          "https://wa.me/919284400646",
+        ],
       },
-    ],
-    areaServed: BUSINESS_INFO.serviceAreas.map((area) => ({
-      "@type": "City",
-      name: area === "Pune" ? "Pune, Maharashtra" : `${area}, Pune`,
-    })),
-    sameAs: [
-      "https://maps.google.com/?q=Rachnakar+Design+Studio+Baner+Pune",
-      "https://wa.me/919284400646",
+      {
+        "@type": "Person",
+        "@id": "https://rachnakardesignstudio.com/privacy#aakash-aamle",
+        name: "Aakash Aamle",
+        alternateName: "Aakash Ashok Aamle",
+        jobTitle: "Data Protection Officer & Grievance Officer",
+        worksFor: {
+          "@type": "Organization",
+          "@id": `${SITE_DOMAIN}/#localbusiness`,
+          name: "Rachnakar Design Studio",
+        },
+        url: "https://rachnakardesignstudio.com/privacy",
+      },
     ],
   };
 }
