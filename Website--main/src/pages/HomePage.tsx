@@ -440,7 +440,7 @@ export default function HomePage() {
             <InfoCard
               label="Studio"
               value="Baner, Pune · MH, India"
-              href="https://maps.google.com/?q=Rachnakar+Design+Studio+Baner+Pune"
+              href="https://maps.app.goo.gl/q5kvVPjgLhG2XpzU7?g_st=ac"
             />
           </RevealItem>
         </Reveal>

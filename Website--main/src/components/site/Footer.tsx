@@ -183,7 +183,7 @@ const SOCIALS = [
   },
   {
     label: "Rachnakar Design Studio on Google Maps (Baner, Pune)",
-    href: "https://maps.google.com/?q=Rachnakar+Design+Studio+Baner+Pune",
+    href: "https://maps.app.goo.gl/q5kvVPjgLhG2XpzU7?g_st=ac",
     svg: SVG(
       '<path d="M12 22s-7-7.58-7-12a7 7 0 0 1 14 0c0 4.42-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/>',
     ),

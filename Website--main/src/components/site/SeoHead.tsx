@@ -22,7 +22,7 @@ export const BUSINESS_INFO = {
   ogImage: `${SITE_DOMAIN}/og-image.webp`,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Baner",
+    streetAddress: "S.R. 130/1/2 Ram Indu Park Lane, 3, Baner Rd",
     addressLocality: "Pune",
     addressRegion: "Maharashtra",
     postalCode: "411045",
@@ -80,7 +80,7 @@ export function buildLocalBusinessSchema(): JsonLdObject {
           areaServed: "IN",
         },
         sameAs: [
-          "https://maps.google.com/?q=Rachnakar+Design+Studio+Baner+Pune",
+          "https://maps.app.goo.gl/q5kvVPjgLhG2XpzU7?g_st=ac",
           "https://wa.me/919284400646",
         ],
       },

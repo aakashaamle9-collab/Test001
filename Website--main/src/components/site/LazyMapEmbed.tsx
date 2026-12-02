@@ -33,7 +33,7 @@ export function LazyMapEmbed() {
         {visible ? (
           <iframe
             title="Rachnakar Design Studio location map — Baner, Pune"
-            src="https://maps.google.com/maps?q=Baner,+Pune,+Maharashtra,+India&t=&z=14&ie=UTF8&iwloc=&output=embed"
+            src="https://maps.google.com/maps?q=Rachnakar+Design+Studio,+S.R.+130%2F1%2F2+Ram+Indu+Park+Lane,+3,+Baner+Rd,+Pune,+Maharashtra+411045&t=&z=17&ie=UTF8&iwloc=&output=embed"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             className="h-full w-full border-0 grayscale-[35%] contrast-[1.05]"
@@ -41,7 +41,7 @@ export function LazyMapEmbed() {
           />
         ) : (
           <div className="h-full w-full grid place-items-center text-sm text-cream/70">
-            Loading Baner, Pune studio map…
+            Loading Rachnakar Design Studio map…
           </div>
         )}
       </div>
