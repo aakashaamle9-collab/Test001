@@ -45,10 +45,16 @@ export default defineConfig({
     target: "es2020",
     rollupOptions: {
       output: {
-        manualChunks: {
-          "vendor-react": ["react", "react-dom", "react-helmet-async"],
-          "vendor-router": ["@tanstack/react-router", "@tanstack/react-query"],
-          "vendor-motion": ["gsap", "lenis"],
+        manualChunks(id) {
+          if (/\/node_modules\/(?:react|react-dom|react-helmet-async)\//.test(id)) {
+            return "vendor-react";
+          }
+          if (/\/node_modules\/@tanstack\/(react-router|react-query)\//.test(id)) {
+            return "vendor-router";
+          }
+          if (/\/node_modules\/(?:gsap|lenis)\//.test(id)) {
+            return "vendor-motion";
+          }
         },
       },
     },
