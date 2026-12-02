@@ -1,3 +1,4 @@
+import gsap from "gsap";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LOGO_IMAGE } from "@/lib/category-images";
 
@@ -52,7 +53,6 @@ export function Preloader() {
     const finish = () => {
       document.body.classList.remove("rk-logo-cloak");
       document.body.style.overflow = "";
-      window.sessionStorage.setItem("rk_intro_seen", "1");
       markIntroDone();
       setActive(false);
     };
@@ -64,22 +64,34 @@ export function Preloader() {
 
     let cancelled = false;
     let ctx: { revert: () => void } | undefined;
+    let decodeTimeout: number | undefined;
+    const img = logo.current;
+    const imageReady = img
+      ? img.complete
+        ? Promise.resolve()
+        : img.decode().catch(() => {})
+      : Promise.resolve();
+    const timeoutFallback = new Promise<void>((resolve) => {
+      decodeTimeout = window.setTimeout(resolve, 500);
+    });
 
-    void import("gsap").then(({ default: gsap }) => {
+    void Promise.race([imageReady, timeoutFallback]).then(() => {
+      if (decodeTimeout !== undefined) window.clearTimeout(decodeTimeout);
       if (cancelled) return;
       ctx = gsap.context(() => {
         const chars = word.current?.querySelectorAll<HTMLElement>("[data-char]") ?? [];
         const target = document.querySelector<HTMLElement>("[data-header-logo]");
-        const src = logo.current;
-        const from = src?.getBoundingClientRect();
+        const from = img?.getBoundingClientRect();
         const to = target?.getBoundingClientRect();
         const sx = from && to ? to.width / from.width : 1;
         const sy = from && to ? to.height / from.height : 1;
         const dx = from && to ? to.left + to.width / 2 - (from.left + from.width / 2) : 0;
         const dy = from && to ? to.top + to.height / 2 - (from.top + from.height / 2) : 0;
         const tl = gsap.timeline({
-          defaults: { ease: "power3.out" },
-          onComplete: finish,
+          onComplete: () => {
+            window.sessionStorage.setItem("rk_intro_seen", "1");
+            finish();
+          },
         });
 
         tl.set(logo.current, { scale: 0.15, opacity: 0, rotate: -14, filter: "blur(20px)" })
@@ -100,21 +112,21 @@ export function Preloader() {
               scale: 1,
               rotate: 0,
               filter: "blur(0px)",
-              duration: 0.6,
+              duration: 0.55,
               ease: "expo.out",
             },
-            "<",
+            "-=0.38",
           )
           .to(
             chars,
             {
               yPercent: 0,
               opacity: 1,
-              duration: 0.4,
+              duration: 0.45,
               ease: "expo.out",
               stagger: 0.035,
             },
-            "<+0.1",
+            "<",
           )
           .to(
             tagline.current,
@@ -122,10 +134,11 @@ export function Preloader() {
               opacity: 1,
               y: 0,
               letterSpacing: "0.42em",
-              duration: 0.35,
+              duration: 0.38,
             },
-            "<",
+            ">",
           )
+          .to({}, { duration: 0.25 })
           .to(
             logo.current,
             {
@@ -135,8 +148,7 @@ export function Preloader() {
               scaleY: sy,
               rotate: 0,
               filter: "blur(0px)",
-              boxShadow: "0 0 0 oklch(0.80 0.075 70 / 0)",
-              duration: 0.45,
+              duration: 0.55,
               ease: "expo.inOut",
             },
             ">",
@@ -147,7 +159,7 @@ export function Preloader() {
               opacity: 0,
               y: -14,
               filter: "blur(8px)",
-              duration: 0.35,
+              duration: 0.3,
               ease: "power2.in",
             },
             "<",
@@ -179,6 +191,7 @@ export function Preloader() {
 
     return () => {
       cancelled = true;
+      if (decodeTimeout !== undefined) window.clearTimeout(decodeTimeout);
       ctx?.revert();
       document.body.style.overflow = "";
       document.body.classList.remove("rk-logo-cloak");
@@ -212,7 +225,7 @@ export function Preloader() {
       />
       <img
         ref={logo}
-        src={LOGO_IMAGE.src512}
+        src={LOGO_IMAGE.src256}
         srcSet={LOGO_IMAGE.srcSet}
         sizes="208px"
         width={208}
