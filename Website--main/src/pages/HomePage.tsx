@@ -1,7 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HeroVideo } from "@/components/site/HeroVideo";
 import { SeoHead, buildLocalBusinessSchema } from "@/components/site/SeoHead";
 import { FaqSection, buildFaqSchema } from "@/components/site/FaqSection";
@@ -11,8 +9,7 @@ import { workImage } from "@/lib/category-images";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { Magnetic } from "@/components/motion/Magnetic";
-
-gsap.registerPlugin(ScrollTrigger);
+import { scheduleIdle } from "@/lib/schedule-idle";
 
 const services = [
   {
@@ -86,68 +83,88 @@ export default function HomePage() {
   const heroRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
     const root = heroRef.current;
     if (!root) return;
-    const ctx = gsap.context(() => {
+    let cancelled = false;
+    let begun = false;
+    let ctx: { revert: () => void } | undefined;
+    let removePointerListener: (() => void) | undefined;
+    const fallback = window.setTimeout(() => {
+      void begin();
+    }, 3500);
+
+    const begin = async () => {
+      if (begun) return;
+      begun = true;
+      const [{ default: gsap }, { ScrollTrigger }] = await Promise.all([
+        import("gsap"),
+        import("gsap/ScrollTrigger"),
+      ]);
+      if (cancelled) return;
+      gsap.registerPlugin(ScrollTrigger);
+
       const eyebrow = root.querySelector("[data-hero-eyebrow]");
       const devnag = root.querySelector("[data-hero-devnag]");
       const title = root.querySelectorAll("[data-hero-line]");
       const para = root.querySelector("[data-hero-para]");
       const ctas = root.querySelectorAll("[data-hero-cta]");
-      gsap.set([eyebrow, devnag, ...title, para, ...ctas], { opacity: 0, y: 32 });
 
-      const begin = () => {
-        if (reduce) {
-          gsap.set([eyebrow, devnag, ...title, para, ...ctas], { opacity: 1, y: 0 });
-          return;
-        }
+      ctx = gsap.context(() => {
         const tl = gsap.timeline({ defaults: { ease: "expo.out", duration: 1.0 } });
-        tl.to(eyebrow, { opacity: 1, y: 0, duration: 0.6 })
-          .to(devnag, { opacity: 1, y: 0, duration: 1.1 }, "-=0.3")
-          .to(title, { opacity: 1, y: 0, stagger: 0.08 }, "-=0.7")
-          .to(para, { opacity: 1, y: 0, duration: 0.8 }, "-=0.5")
-          .to(ctas, { opacity: 1, y: 0, stagger: 0.08, duration: 0.7 }, "-=0.5");
-      };
+        tl.fromTo(eyebrow, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6 })
+          .fromTo(devnag, { y: 18 }, { y: 0, duration: 1.1 }, "-=0.3")
+          .fromTo(title, { y: 18 }, { y: 0, stagger: 0.08 }, "-=0.7")
+          .fromTo(para, { y: 16 }, { y: 0, duration: 0.8 }, "-=0.5")
+          .fromTo(
+            ctas,
+            { opacity: 0, y: 16 },
+            { opacity: 1, y: 0, stagger: 0.08, duration: 0.7 },
+            "-=0.5",
+          );
 
-      const onDone = () => begin();
-      window.addEventListener("rk:intro-done", onDone, { once: true });
-      const fallback = setTimeout(begin, 3500);
+        const video = root.querySelector("video, img");
+        if (video) {
+          gsap.to(video, {
+            yPercent: 12,
+            ease: "none",
+            scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
+          });
+        }
 
-      const video = root.querySelector("video, img");
-      if (video && !reduce) {
-        gsap.to(video, {
-          yPercent: 12,
-          ease: "none",
-          scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
-        });
-      }
-
-      if (window.matchMedia("(pointer: fine)").matches && !reduce) {
         const layers = root.querySelectorAll<HTMLElement>("[data-parallax]");
         const onMove = (e: PointerEvent) => {
           const cx = window.innerWidth / 2,
             cy = window.innerHeight / 2;
           const nx = (e.clientX - cx) / cx;
           const ny = (e.clientY - cy) / cy;
-          layers.forEach((l) => {
-            const d = Number(l.dataset.parallax) || 12;
-            gsap.to(l, { x: nx * d, y: ny * d, duration: 0.8, ease: "expo.out" });
+          layers.forEach((layer) => {
+            const distance = Number(layer.dataset.parallax) || 12;
+            gsap.to(layer, { x: nx * distance, y: ny * distance, duration: 0.8, ease: "expo.out" });
           });
         };
         window.addEventListener("pointermove", onMove, { passive: true });
-        return () => {
-          window.removeEventListener("pointermove", onMove);
-          window.removeEventListener("rk:intro-done", onDone);
-          clearTimeout(fallback);
-        };
-      }
-      return () => {
-        window.removeEventListener("rk:intro-done", onDone);
-        clearTimeout(fallback);
-      };
-    }, root);
-    return () => ctx.revert();
+        removePointerListener = () => window.removeEventListener("pointermove", onMove);
+      }, root);
+    };
+
+    const startAfterIntro = () => {
+      window.clearTimeout(fallback);
+      void begin();
+    };
+    const introAlreadyDone = (window as Window & { __rkIntroDone?: boolean }).__rkIntroDone;
+    if (introAlreadyDone) startAfterIntro();
+    else window.addEventListener("rk:intro-done", startAfterIntro, { once: true });
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("rk:intro-done", startAfterIntro);
+      window.clearTimeout(fallback);
+      removePointerListener?.();
+      ctx?.revert();
+    };
   }, []);
 
   return (
@@ -200,7 +217,10 @@ export default function HomePage() {
                   className="inline-flex items-center gap-2 min-h-[48px] rounded-full bg-copper text-walnut-deep px-7 py-3.5 font-medium hover:bg-copper-light transition-colors shadow-[0_18px_50px_-18px_oklch(0.80_0.075_70/0.6)]"
                 >
                   Explore Catalogue
-                  <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform group-hover:translate-x-1"
+                  >
                     →
                   </span>
                 </Link>
@@ -489,39 +509,63 @@ function WorkGrid() {
     const root = ref.current;
     if (!root) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce || !window.matchMedia("(pointer: fine)").matches) return;
 
-    const ctx = gsap.context(() => {
-      const figures = root.querySelectorAll<HTMLElement>("[data-work-figure]");
+    let cancelled = false;
+    let ctx: { revert: () => void } | undefined;
+    const cancelIdle = scheduleIdle(() => {
+      void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+        ([{ default: gsap }, { ScrollTrigger }]) => {
+          if (cancelled) return;
+          gsap.registerPlugin(ScrollTrigger);
+          ctx = gsap.context(() => {
+            const figures = root.querySelectorAll<HTMLElement>("[data-work-figure]");
 
-      figures.forEach((fig, i) => {
-        const img = fig.querySelector<HTMLElement>("[data-work-img]");
-        const caption = fig.querySelector<HTMLElement>("[data-work-cap]");
-        const cover = fig.querySelector<HTMLElement>("[data-work-cover]");
+            figures.forEach((fig, i) => {
+              const img = fig.querySelector<HTMLElement>("[data-work-img]");
+              const caption = fig.querySelector<HTMLElement>("[data-work-cap]");
+              const cover = fig.querySelector<HTMLElement>("[data-work-cover]");
 
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: fig, start: "top 85%", once: true },
-          defaults: { ease: "expo.out" },
-        });
-        tl.fromTo(cover, { yPercent: 0 }, { yPercent: -101, duration: 1.4, delay: i * 0.12 })
-          .fromTo(
-            img,
-            { scale: 1.4, filter: "blur(8px)" },
-            { scale: 1, filter: "blur(0px)", duration: 1.6 },
-            "<",
-          )
-          .fromTo(caption, { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, "-=0.7");
+              const tl = gsap.timeline({
+                scrollTrigger: { trigger: fig, start: "top 85%", once: true },
+                defaults: { ease: "expo.out" },
+              });
+              tl.fromTo(cover, { yPercent: 0 }, { yPercent: -101, duration: 1.4, delay: i * 0.12 })
+                .fromTo(
+                  img,
+                  { scale: 1.4, filter: "blur(8px)" },
+                  { scale: 1, filter: "blur(0px)", duration: 1.6 },
+                  "<",
+                )
+                .fromTo(
+                  caption,
+                  { y: 40, opacity: 0 },
+                  { y: 0, opacity: 1, duration: 0.8 },
+                  "-=0.7",
+                );
 
-        if (img) {
-          gsap.to(img, {
-            yPercent: -10,
-            ease: "none",
-            scrollTrigger: { trigger: fig, start: "top bottom", end: "bottom top", scrub: true },
-          });
-        }
-      });
-    }, root);
-    return () => ctx.revert();
+              if (img) {
+                gsap.to(img, {
+                  yPercent: -10,
+                  ease: "none",
+                  scrollTrigger: {
+                    trigger: fig,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: true,
+                  },
+                });
+              }
+            });
+          }, root);
+        },
+      );
+    });
+    return () => {
+      cancelled = true;
+      cancelIdle();
+      ctx?.revert();
+    };
   }, []);
 
   return (
@@ -535,8 +579,8 @@ function WorkGrid() {
           <div className="aspect-[4/5] overflow-hidden">
             <img
               data-work-img
-              src={w.img.src800}
-              srcSet={w.img.srcSet}
+              src={w.img.src400}
+              srcSet={`${w.img.src400} 400w, ${w.img.src800} 800w`}
               sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 24vw"
               alt={w.alt}
               loading="lazy"

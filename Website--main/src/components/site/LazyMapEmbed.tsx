@@ -18,7 +18,7 @@ export function LazyMapEmbed() {
           io.disconnect();
         }
       },
-      { rootMargin: "250px" },
+      { rootMargin: "300px" },
     );
     io.observe(el);
     return () => io.disconnect();

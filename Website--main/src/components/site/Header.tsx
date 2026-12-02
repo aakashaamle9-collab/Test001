@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { LOGO_IMAGE } from "@/lib/category-images";
-import { MenuButton } from "./Menu";
 
 export function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
   const [scrolled, setScrolled] = useState(false);
@@ -64,7 +63,18 @@ export function Header({ onOpenMenu }: { onOpenMenu: () => void }) {
           ))}
         </nav>
 
-        <MenuButton onClick={onOpenMenu} />
+        <button
+          type="button"
+          onClick={onOpenMenu}
+          aria-label="Open menu"
+          className="group relative h-11 w-11 min-h-[44px] min-w-[44px] rounded-full border border-border/70 bg-background/40 backdrop-blur grid place-items-center hover:border-copper transition-colors"
+        >
+          <span className="sr-only">Open menu</span>
+          <span className="flex flex-col items-end gap-[5px]">
+            <span className="block h-px w-5 bg-cream transition-all duration-300 group-hover:w-6" />
+            <span className="block h-px w-3 bg-copper-light transition-all duration-300 group-hover:w-6" />
+          </span>
+        </button>
       </div>
     </header>
   );

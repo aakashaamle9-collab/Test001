@@ -1,8 +1,5 @@
 import { useEffect, useRef, type ReactNode, type ElementType } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { scheduleIdle } from "@/lib/schedule-idle";
 
 type Variant =
   | "fade-up"
@@ -56,7 +53,7 @@ export function Reveal({
     const el = ref.current;
     if (!el) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce || !window.matchMedia("(pointer: fine)").matches) return;
 
     const targets: Element[] =
       typeof stagger === "number"
@@ -65,21 +62,35 @@ export function Reveal({
 
     if (targets.length === 0) return;
 
-    const ctx = gsap.context(() => {
-      gsap.to(targets, {
-        ...TO[variant],
-        duration,
-        delay,
-        ease: "expo.out",
-        stagger: typeof stagger === "number" ? stagger : undefined,
-        scrollTrigger: {
-          trigger: el,
-          start,
-          toggleActions: once ? "play none none none" : "play reverse play reverse",
+    let cancelled = false;
+    let ctx: { revert: () => void } | undefined;
+    const cancelIdle = scheduleIdle(() => {
+      void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
+        ([{ default: gsap }, { ScrollTrigger }]) => {
+          if (cancelled) return;
+          gsap.registerPlugin(ScrollTrigger);
+          ctx = gsap.context(() => {
+            gsap.to(targets, {
+              ...TO[variant],
+              duration,
+              delay,
+              ease: "expo.out",
+              stagger: typeof stagger === "number" ? stagger : undefined,
+              scrollTrigger: {
+                trigger: el,
+                start,
+                toggleActions: once ? "play none none none" : "play reverse play reverse",
+              },
+            });
+          }, ref);
         },
-      });
-    }, ref);
-    return () => ctx.revert();
+      );
+    });
+    return () => {
+      cancelled = true;
+      cancelIdle();
+      ctx?.revert();
+    };
   }, [variant, delay, duration, stagger, start, once]);
 
   const dataAttrs = typeof stagger === "number" ? {} : { "data-reveal": variant };

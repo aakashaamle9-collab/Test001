@@ -5,16 +5,25 @@ import { Suspense, lazy, useEffect, useState } from "react";
 import { reportClientError } from "../lib/error-reporting";
 import { Preloader } from "../components/site/Preloader";
 import { Header } from "../components/site/Header";
-import { Cursor } from "../components/site/Cursor";
 import { Footer } from "../components/site/Footer";
 import { FloatingActions } from "../components/site/FloatingActions";
-import { SmoothScroll } from "../components/motion/SmoothScroll";
-import { ParticleTrail } from "../components/motion/ParticleTrail";
 import { ScrollProgress } from "../components/motion/ScrollProgress";
 
 const FullscreenMenu = lazy(() =>
   import("../components/site/Menu").then((m) => ({ default: m.FullscreenMenu })),
 );
+const Cursor = lazy(() => import("../components/site/Cursor").then((m) => ({ default: m.Cursor })));
+const SmoothScroll = lazy(() =>
+  import("../components/motion/SmoothScroll").then((m) => ({ default: m.SmoothScroll })),
+);
+const ParticleTrail = lazy(() =>
+  import("../components/motion/ParticleTrail").then((m) => ({ default: m.ParticleTrail })),
+);
+
+type IdleWindow = Window & {
+  requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
+  cancelIdleCallback?: (handle: number) => void;
+};
 
 function RouteFallback() {
   return (
@@ -93,6 +102,27 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [desktopMotionReady, setDesktopMotionReady] = useState(false);
+
+  useEffect(() => {
+    if (!window.matchMedia("(pointer: fine)").matches) return;
+
+    const idleWindow = window as IdleWindow;
+    let idleId: number | undefined;
+    const enableMotion = () => {
+      window.clearTimeout(timerId);
+      setDesktopMotionReady(true);
+    };
+    const timerId = window.setTimeout(enableMotion, 1500);
+    if (idleWindow.requestIdleCallback) {
+      idleId = idleWindow.requestIdleCallback(enableMotion, { timeout: 1500 });
+    }
+
+    return () => {
+      window.clearTimeout(timerId);
+      if (idleId !== undefined) idleWindow.cancelIdleCallback?.(idleId);
+    };
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -101,9 +131,13 @@ function RootComponent() {
           Skip to main content
         </a>
         <Preloader />
-        <SmoothScroll />
-        <ParticleTrail />
-        <Cursor />
+        {desktopMotionReady && (
+          <Suspense fallback={null}>
+            <SmoothScroll />
+            <ParticleTrail />
+            <Cursor />
+          </Suspense>
+        )}
         <ScrollProgress />
         <Header onOpenMenu={() => setMenuOpen(true)} />
         {menuOpen && (
