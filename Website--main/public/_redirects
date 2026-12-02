@@ -1,0 +1,26 @@
+/admin /admin/index.html 200
+/admin/ /admin/index.html 200
+/admin/* /admin/index.html 200
+https://rachnakar.studio/* https://rachnakardesignstudio.com/:splat 301!
+http://rachnakar.studio/* https://rachnakardesignstudio.com/:splat 301!
+http://www.rachnakar.studio/* https://rachnakardesignstudio.com/:splat 301!
+https://www.rachnakar.studio/* https://rachnakardesignstudio.com/:splat 301!
+
+# Legacy category URLs -> clean keyword-based Pune URLs
+/products/main-single-doors /cnc-main-doors-pune 301
+/products/double-main-doors /cnc-double-doors-pune 301
+/products/bed-headboards-legboards /cnc-bed-headboards-pune 301
+/products/temple-mandir-backdrops /cnc-mandir-backdrops-pune 301
+/products/mandir-arches-pillars /cnc-mandir-arches-pillars-pune 301
+/products/sofa-couch-carvings /cnc-sofa-carvings-pune 301
+/products/dining-tables-chairs /cnc-dining-furniture-pune 301
+/products/2d-jali-partitions /cnc-jali-partitions-pune 301
+/products/3d-wall-panels /3d-wall-panels-pune 301
+/products/ceiling-roses-mandalas /cnc-ceiling-mandalas-pune 301
+/products/corner-ornaments-brackets /cnc-corner-ornaments-pune 301
+/products/running-borders-moldings /cnc-wood-moldings-pune 301
+/products/mirror-photo-frames /cnc-mirror-frames-pune 301
+/products/wardrobe-cabinet-shutters /cnc-wardrobe-shutters-pune 301
+/products/3d-god-statues /3d-god-statues-pune 301
+
+/* /index.html 200

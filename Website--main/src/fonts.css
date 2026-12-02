@@ -1,0 +1,30 @@
+/* ============================================================
+ * Self-hosted WOFF2 font declarations (max 2 families)
+ * Run scripts/download-fonts.sh before deploying to populate
+ * /public/fonts/*.woff2 for 100% self-hosted font delivery.
+ * Non-blocking Google Fonts fallback is configured in index.html.
+ * ============================================================ */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: local("Cormorant Garamond"), url("/fonts/cormorant-garamond-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400 600;
+  font-display: swap;
+  src: local("Cormorant Garamond Italic"), url("/fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Outfit";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: local("Outfit"), url("/fonts/outfit-latin.woff2") format("woff2");
+}
